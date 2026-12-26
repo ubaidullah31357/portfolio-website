@@ -2,6 +2,8 @@
   {
     "projectID": 1,
     "projectName": "WorldAtlas - Country Explorer",
+    "shortName": "WorldAtlas",
+    "shortDescription": "A country explorer with search and filters, in React",
     "projectType": "ReactJS",
     "projectThumbnail": "/Images/world-atlas-thumbnail.png",
     "liveDemoURL": "https://world-atlas-reactproject.netlify.app/",
@@ -62,8 +64,11 @@
   {
     "projectID": 3,
     "projectName": "WonFast - E-Commerce Site",
+    "shortName": "WonFast online store",
+    "shortDescription": "A UK shop with custom product pages, an on-site cart and Amazon affiliate products.",
     "projectType": "WordPress",
-    "projectThumbnail": "/Images/wonfast-thumbnail.PNG",
+    "projectThumbnail": "/Images/wonfast.jpg",
+    "thumbnailAlt": "WonFast store homepage",
     "liveDemoURL": "https://wonfast.co.uk/",
     "sourceCodeURL": "",
     "techUsed": {
@@ -94,8 +99,11 @@
   {
     "projectID": 4,
     "projectName": "GMK Welfare Organization",
+    "shortName": "GMK Welfare Organization",
+    "shortDescription": "A charity site where families request disability support and volunteers register.",
     "projectType": "WordPress",
-    "projectThumbnail": "/Images/gmk-thumbnail.PNG",
+    "projectThumbnail": "/Images/gmk.jpg",
+    "thumbnailAlt": "GMK Welfare Organization homepage",
     "liveDemoURL": "https://gmkwelfare.org/",
     "sourceCodeURL": "",
     "techUsed": {
@@ -124,6 +132,8 @@
   {
     "projectID": 5,
     "projectName": "Blog CMS - Content Management System",
+    "shortName": "Blog CMS",
+    "shortDescription": "An admin area to write and publish posts, in Next.js and MySQL",
     "projectType": "NextJS",
     "projectThumbnail": "",
     "liveDemoURL": "",
@@ -156,6 +166,8 @@
   {
     "projectID": 6,
     "projectName": "Authentication Dashboard",
+    "shortName": "Authentication Dashboard",
+    "shortDescription": "Secure sign-in with user roles, in Next.js and MySQL",
     "projectType": "NextJS",
     "projectThumbnail": "",
     "liveDemoURL": "",
@@ -212,5 +224,39 @@
         "Foundation for daily task organization and productivity."
       ]
     }
+  },
+
+  {
+    "projectID": 8,
+    "projectName": "FamTrack - Offline Live Location Tracker",
+    "shortName": "FamTrack, an offline live location tracker",
+    "shortDescription": "An Android app that shows your family and friends on a map with no internet, SIM card or mobile signal. Phones connect directly over Bluetooth and Wi-Fi and pass each other's locations along.",
+    "projectType": "React Native",
+    "projectThumbnail": "/Images/famtrack.jpg",
+    "thumbnailAlt": "FamTrack map of Mingora with an SOS button and group sharing panel",
+    "liveDemoURL": "",
+    "sourceCodeURL": "",
+    "downloadURL": "https://drive.google.com/drive/folders/1xjGSuQRzvzvPJPAI9pWguiG3hwWN7_WH",
+    "downloadNote": "APK file on Google Drive, 185 MB, Android 8.0 or newer",
+    "downloadNoteShort": "APK on Google Drive, 185 MB, Android 8.0+",
+    "techUsed": {
+      "coreTech": "React Native, Expo",
+      "otherTech": "Google Nearby Connections, MapLibre"
+    },
+    "features": [
+      {
+        "label": "Private",
+        "text": "each location is encrypted, so only your group can open it"
+      },
+      {
+        "label": "SOS",
+        "text": "one button alerts everyone in your group"
+      },
+      {
+        "label": "Offline map",
+        "text": "covers the whole of Swat district"
+      }
+    ],
+    "role": "I led a team of three and designed the app's architecture. We showed it at the BS Real-Time Projects JMC Level Exhibition 2026, Govt. Postgraduate Jahanzeb College, Swat."
   }
 ]
