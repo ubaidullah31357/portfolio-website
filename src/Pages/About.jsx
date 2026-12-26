@@ -1,85 +1,56 @@
-import { IoLogoGithub, IoLogoInstagram, IoLogoLinkedin } from 'react-icons/io';
-import { HeroSection } from '../components/UI/Hero-Section';
-import { TbBrandFiverr, TbBrandLeetcode } from 'react-icons/tb';
-import { NavLink } from 'react-router-dom';
-import { FaLink } from 'react-icons/fa';
-import { SiX } from 'react-icons/si';
+import {
+  container,
+  outlineButton,
+  sectionHeading,
+} from '../components/UI/classNames';
 
 export const About = () => {
   return (
-    <>
-      <HeroSection />
-
-      <section className="mx-auto mt-0 w-full max-w-5xl scroll-mt-24 px-4 py-4 sm:my-8 sm:px-8 md:my-8">
-        <h2 className="flex items-center justify-center gap-3 text-center text-2xl font-bold sm:text-[1.7rem]">
-          Connect With Me
-          <FaLink className="shrink-0 text-[#00ff8b]" />
-        </h2>
-
-        <div className="mt-0 lg:mt-6 flex min-h-24 items-center justify-center">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-3xl sm:gap-x-8 sm:text-[2.5rem]">
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://www.linkedin.com/in/ubaid-ullah-swati/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <IoLogoLinkedin />
-            </a>
-
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://github.com/ubaidullah31357"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <IoLogoGithub />
-            </a>
-
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://www.instagram.com/ubaidullah31357"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <IoLogoInstagram />
-            </a>
-
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://www.fiverr.com/sellers/ubaidullah295/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Fiverr"
-            >
-              <TbBrandFiverr />
-            </a>
-
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://leetcode.com/u/Ubaid_Ullah/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LeetCode"
-            >
-              <TbBrandLeetcode />
-            </a>
-
-            <a
-              className="text-white transition-all duration-200 hover:-translate-y-2 hover:text-[#00ff8b]"
-              href="https://x.com/UbaidUllah31357"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-            >
-              <SiX />
-            </a>
-          </div>
+    <section
+      id="about"
+      className={`${container} flex flex-col gap-4 py-[60px] md:gap-10 md:py-24 lg:flex-row lg:gap-[72px]`}
+    >
+      {/* `contents` lets the resume button drop below the facts on small screens. */}
+      <div className="contents md:flex md:min-w-0 md:flex-col md:gap-[18px] lg:flex-[1_1_480px]">
+        <h2 className={sectionHeading}>About me</h2>
+        <p className="text-[18px] text-muted md:text-[19px]">
+          I'm a final-year Computer Science student with a 3.98 out of 4 CGPA,
+          and I've been building web projects since 2024.
+        </p>
+        <p className="text-[18px] text-muted md:text-[19px]">
+          I care about clear layouts, code that is easy to maintain, and keeping
+          you informed while I work.
+        </p>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${outlineButton} order-1 mt-2 md:mt-0 md:min-h-0 md:self-start md:rounded-none md:border-0 md:py-[8.5px] md:underline md:underline-offset-[5px]`}
+        >
+          Download my resume (PDF)
+        </a>
+      </div>
+      <dl className="mt-2 flex flex-col gap-4 md:mt-0 md:min-w-0 md:gap-5 lg:flex-[1_1_320px]">
+        <div>
+          <dt className="font-bold">Education</dt>
+          <dd className="mt-0.5 text-muted">
+            Bachelor of Computer Science, Govt. Degree College Saidu Sharif,
+            2023 to 2027
+          </dd>
         </div>
-      </section>
-    </>
+        <div>
+          <dt className="font-bold">Certificates</dt>
+          <dd className="mt-0.5 text-muted">
+            WordPress Developer, USAID Digital Skills, 2024
+            <br />
+            Certificate of Participation, JMC Level Exhibition 2026
+          </dd>
+        </div>
+        <div>
+          <dt className="font-bold">Languages</dt>
+          <dd className="mt-0.5 text-muted">Urdu and English</dd>
+        </div>
+      </dl>
+    </section>
   );
 };

@@ -1,58 +1,78 @@
-import { FaBriefcase } from 'react-icons/fa';
-import projectsData from '../api/projectsData.json';
+import {
+  container,
+  sectionHeading,
+  textLink,
+} from '../components/UI/classNames';
+
+// The vertical padding enlarges the tap area without moving the text.
+const ProjectLink = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`${textLink} py-[11px]`}
+  >
+    {children}
+  </a>
+);
+
+const Job = ({ title, company, dates, children }) => (
+  <article className="grid gap-2.5 border-t border-[#3a5678] pt-[22px] md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 md:py-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
+    <div>
+      <h3 className="text-[21px] leading-[1.3] font-bold lg:text-[23px]">
+        {title}
+      </h3>
+      <p className="mt-2.5 font-semibold md:mt-1">{company}</p>
+      <p className="text-muted md:mt-0.5">{dates}</p>
+    </div>
+    <div className="flex flex-col gap-2.5 text-muted md:gap-3">{children}</div>
+  </article>
+);
 
 export const Experience = () => {
-  const wordpressProjects = projectsData.filter(
-    (project) => project.projectType === 'WordPress'
-  );
-
   return (
-    <>
-      <section
-        className="flex scroll-mt-24 flex-col items-center justify-center px-4 py-8 sm:px-8"
-        id="experience"
+    <section id="experience" className="bg-panel">
+      <div
+        className={`${container} flex flex-col gap-7 py-[60px] md:gap-10 md:pt-[88px] md:pb-14`}
       >
-        <h3 className="my-4 flex items-center gap-2 text-center text-2xl font-bold sm:gap-[0.8rem] sm:text-[1.7rem] [&>svg]:shrink-0 [&>svg]:text-[#00ff8b]">
-          Hands-on Experience <FaBriefcase />
-        </h3>
-        <article className="mt-4 w-full max-w-3xl rounded-lg border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)] p-4 shadow-[3px_4px_8px_0_rgba(0,0,0,0.5)] sm:p-6 md:p-8">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-            <div>
-              <h4 className="text-xl font-bold">
-                MERN Stack &amp; WordPress Intern
-              </h4>
-              <p className="mt-1 text-[#00ff8b]">QuantumVerse</p>
-            </div>
-            <p className="text-sm text-white/75">July – Present</p>
-          </div>
-          <p className="mt-4">
-            Gaining hands-on experience across MERN stack and WordPress
-            development, with {wordpressProjects.length} completed WordPress
-            projects.
-          </p>
-          <h5 className="mt-6 font-bold">Projects completed</h5>
-          <ul className="mt-3 flex flex-col gap-2">
-            {wordpressProjects.map((project) => (
-              <li
-                className="flex flex-wrap items-center justify-between gap-2"
-                key={project.projectID}
-              >
-                <span className="font-medium">{project.projectName}</span>
-                {project.liveDemoURL && (
-                  <a
-                    className="text-sm text-[#00ff8b] underline decoration-transparent underline-offset-4 transition hover:decoration-current focus-visible:outline-2 focus-visible:outline-[#00ff8b]"
-                    href={project.liveDemoURL}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    View project
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </article>
-      </section>
-    </>
+        <h2 className={sectionHeading}>Experience</h2>
+        <div className="flex flex-col gap-7 md:gap-0">
+          <Job
+            title="MERN stack and WordPress intern"
+            company="QuantumVerse"
+            dates="July 2026 to present"
+          >
+            <p>
+              Built{' '}
+              <ProjectLink href="https://wonfast.co.uk/">WonFast</ProjectLink>,
+              a WooCommerce store with custom product layouts and an on-site
+              cart.
+            </p>
+            <p>
+              Built the{' '}
+              <ProjectLink href="https://gmkwelfare.org/">
+                GMK Welfare Organization
+              </ProjectLink>{' '}
+              website, with disability support requests and volunteer
+              registration.
+            </p>
+          </Job>
+          <Job
+            title="Full stack web developer"
+            company="Project-based"
+            dates="2024 to 2026"
+          >
+            <p>
+              Built responsive web apps with Next.js, TypeScript, Tailwind CSS
+              and Express.js.
+            </p>
+            <p>
+              Developed reusable interface components, connected APIs and
+              improved performance.
+            </p>
+          </Job>
+        </div>
+      </div>
+    </section>
   );
 };

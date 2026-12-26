@@ -21,7 +21,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/projects',
-        element: <Navigate to="/#projects" replace />,
+        element: <Navigate to="/#work" replace />,
       },
       {
         path: '/experience',
