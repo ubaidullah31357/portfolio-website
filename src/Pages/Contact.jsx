@@ -1,15 +1,25 @@
 import { useState } from 'react';
-import { LuMail } from 'react-icons/lu';
+import { container, primaryButton } from '../components/UI/classNames';
+
+const contactLink =
+  'flex min-h-[52px] items-center justify-center rounded-[10px] border-[1.5px] border-[#6480a0] font-bold md:min-h-0 md:justify-start md:rounded-none md:border-0 md:py-2 md:text-[19px] md:underline md:underline-offset-[5px]';
+
+const field =
+  'min-h-[52px] w-full rounded-[10px] border-[1.5px] border-[#6480a0] bg-navy px-3.5 py-3 leading-normal font-medium text-ink placeholder:text-[#8fa3b8] md:px-4';
 
 export const Contact = () => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [formStatus, setFormStatus] = useState('');
+  const [isSending, setIsSending] = useState(false);
 
   const handleOnSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+
+    setIsSending(true);
+    setFormStatus('');
 
     try {
       const response = await fetch('/', {
@@ -24,27 +34,49 @@ export const Contact = () => {
         );
       }
 
-      setFormStatus('Message sent successfully.');
+      setFormStatus("Thanks, your message was sent. I'll reply by email.");
       setUsername('');
       setEmail('');
       setMessage('');
     } catch (error) {
       console.error('Unable to submit the contact form:', error);
-      setFormStatus('Something went wrong. Please try again later.');
+      setFormStatus(
+        "Your message wasn't sent. Please try again, or use WhatsApp or email instead."
+      );
+    } finally {
+      setIsSending(false);
     }
   };
 
   return (
-    <section
-      className="flex scroll-mt-24 flex-col items-center justify-center px-4 py-8 sm:px-8"
-      id="contact"
-    >
-      <h2 className="my-4 flex items-center justify-center gap-2 text-2xl font-bold sm:gap-[0.8rem] sm:text-[1.7rem] [&>svg]:shrink-0 [&>svg]:text-[#00ff8b]">
-        Contact Us <LuMail />
-      </h2>
-      <article className="w-full max-w-3xl rounded-lg border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)] p-4 shadow-[3px_4px_8px_0_rgba(0,0,0,0.5)] sm:p-6 md:p-8">
+    <section id="contact" className="bg-panel">
+      <div
+        className={`${container} flex flex-col gap-[30px] py-[60px] md:flex-row md:gap-10 md:py-24 lg:gap-[72px]`}
+      >
+        <div className="flex min-w-0 flex-col gap-[18px] md:flex-[1_1_380px]">
+          <h2 className="text-[36px] leading-[1.12] font-extrabold tracking-[-0.02em] md:text-[clamp(34px,4.2vw,52px)] md:leading-[1.1] md:tracking-[-0.03em]">
+            Tell me about your project
+          </h2>
+          <p className="text-[18px] text-muted md:text-[19px]">
+            Send a few lines about what you need, and I'll reply with questions
+            and next steps.
+          </p>
+          <div className="flex flex-col gap-3 md:mt-2 md:items-start md:gap-1">
+            <a
+              href="https://wa.me/923349321357"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={contactLink}
+            >
+              WhatsApp +92 334 9321357
+            </a>
+            <a href="mailto:ubaidullah31357@gmail.com" className={contactLink}>
+              ubaidullah31357@gmail.com
+            </a>
+          </div>
+        </div>
         <form
-          className="flex flex-col items-center justify-center gap-4"
+          className="flex min-w-0 flex-col gap-[18px] md:flex-[1_1_440px] md:gap-5"
           id="contact-form"
           name="contact"
           method="POST"
@@ -58,57 +90,63 @@ export const Contact = () => {
             Do not fill this out if you are human:
             <input name="bot-field" tabIndex="-1" autoComplete="off" />
           </label>
-          <label className="w-full" htmlFor="username">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="username" className="text-[16px] font-bold">
+              Your name
+            </label>
             <input
               type="text"
               id="username"
-              placeholder="Enter your name"
-              className="h-10 w-full rounded-[0.3rem] border border-[#6c6a6a] bg-[#0c1d32] p-2 text-[#fffbfc]"
-              autoComplete="off"
-              required
               name="user_name"
+              autoComplete="name"
+              required
+              className={field}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
-          </label>
-          <label className="w-full" htmlFor="email">
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="email" className="text-[16px] font-bold">
+              Email
+            </label>
             <input
               type="email"
               id="email"
-              placeholder="Enter your email"
-              className="h-10 w-full rounded-[0.3rem] border border-[#6c6a6a] bg-[#0c1d32] p-2 text-[#fffbfc]"
-              autoComplete="off"
+              name="user_email"
+              autoComplete="email"
               required
+              className={field}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              name="user_email"
             />
-          </label>
-          <label className="w-full" htmlFor="message">
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="message" className="text-[16px] font-bold">
+              What do you need?
+            </label>
             <textarea
-              name="message"
               id="message"
-              rows="8"
-              className="w-full resize-y rounded-[0.3rem] border border-[#6c6a6a] bg-[#0c1d32] p-2 text-[#fffbfc]"
-              placeholder="Enter your message"
+              name="message"
+              rows="5"
+              placeholder="For example, an online store with about 50 products"
               required
+              className={`${field} resize-y`}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             ></textarea>
-          </label>
+          </div>
           <button
             type="submit"
-            className="h-10 w-full rounded-[0.3rem] border border-[#6c6a6a] bg-[#0c1d32] text-[#fffbfc] transition-colors hover:border-[#00ff8b] hover:bg-[#081c38] active:border-[#fffbfc]"
+            disabled={isSending}
+            className={`${primaryButton} disabled:cursor-not-allowed disabled:opacity-60 md:min-w-[180px] md:self-start`}
           >
-            Submit
+            {isSending ? 'Sending...' : 'Send message'}
           </button>
-          {formStatus && (
-            <p className="w-full text-center" role="status" aria-live="polite">
-              {formStatus}
-            </p>
-          )}
+          <p role="status" aria-live="polite" className="empty:hidden">
+            {formStatus}
+          </p>
         </form>
-      </article>
+      </div>
     </section>
   );
 };

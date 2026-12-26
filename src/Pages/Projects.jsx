@@ -1,259 +1,146 @@
-import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
 import projectsData from '../api/projectsData.json';
-import { IoLogoGithub, IoOpenOutline, IoClose } from 'react-icons/io5';
-import { FaFolderOpen } from 'react-icons/fa';
+import {
+  container,
+  primaryButton,
+  sectionHeading,
+  textLink,
+} from '../components/UI/classNames';
 
-const projectTypes = [
-  'All',
-  'ReactJS',
-  'NextJS',
-  'ExpressJS',
-  'WordPress',
-  'React Native',
-];
+const getProjects = (...ids) =>
+  ids.map((id) => projectsData.find((project) => project.projectID === id));
+
+const clientSites = getProjects(3, 4);
+const [famTrack] = getProjects(8);
+const moreProjects = getProjects(6, 5, 1);
+
+const ClientSite = ({ project }) => (
+  <article className="flex flex-col gap-2 md:gap-3">
+    <img
+      src={project.projectThumbnail}
+      alt={project.thumbnailAlt}
+      width="1372"
+      height="857"
+      loading="lazy"
+      className="mb-2 aspect-[8/5] w-full rounded-[12px] object-cover md:mb-2.5 md:rounded-[14px]"
+    />
+    <h3 className="text-[22px] leading-[1.3] font-bold lg:text-[25px]">
+      {project.shortName}
+    </h3>
+    <p className="text-muted">{project.shortDescription}</p>
+    <a
+      href={project.liveDemoURL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${textLink} self-start py-2.5 text-accent md:py-[8.5px]`}
+    >
+      Visit {new URL(project.liveDemoURL).hostname}
+    </a>
+  </article>
+);
+
+// On small screens the text wrapper is `display: contents`, so the phone
+// screenshot can sit between the intro and the feature list.
+const FamTrack = () => (
+  <article
+    id="famtrack"
+    className="flex flex-col gap-5 bg-panel px-5 py-[60px] md:mx-6 md:mt-[68px] md:flex-row md:items-center md:gap-10 md:rounded-[20px] md:p-[clamp(24px,4vw,48px)]"
+  >
+    <div className="contents md:flex md:min-w-0 md:flex-[1_1_400px] md:flex-col md:gap-3.5">
+      <h2 className="text-[30px] leading-[1.18] font-extrabold tracking-[-0.02em] text-balance md:text-[clamp(26px,2.8vw,34px)] md:leading-[1.2] md:tracking-[-0.01em]">
+        {famTrack.shortName}
+      </h2>
+      <p className="text-[18px] text-muted lg:text-[19px]">
+        {famTrack.shortDescription}
+      </p>
+      <ul className="order-2 flex list-disc flex-col gap-2 pl-5 text-muted md:my-1">
+        {famTrack.features.map((feature) => (
+          <li key={feature.label}>
+            <strong className="text-ink">{feature.label}:</strong>{' '}
+            {feature.text}
+          </li>
+        ))}
+      </ul>
+      <p className="order-2 text-muted">{famTrack.role}</p>
+      <p className="order-2 text-[15px] font-semibold">
+        {famTrack.techUsed.coreTech}, {famTrack.techUsed.otherTech}
+      </p>
+      <div className="order-2 flex flex-col gap-2.5 md:mt-2.5 md:items-start md:gap-3.5">
+        <a
+          href={famTrack.downloadURL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={primaryButton}
+        >
+          Get the Android app
+        </a>
+        <p className="text-center text-[15px] text-muted md:text-left">
+          <span className="md:hidden">{famTrack.downloadNoteShort}</span>
+          <span className="hidden md:inline">{famTrack.downloadNote}</span>
+        </p>
+      </div>
+    </div>
+    <div className="order-1 flex justify-center md:min-w-0 md:flex-[1_1_300px]">
+      <img
+        src={famTrack.projectThumbnail}
+        alt={famTrack.thumbnailAlt}
+        width="738"
+        height="1600"
+        loading="lazy"
+        className="h-auto w-[250px] rounded-[30px] border-6 border-[#06121f] md:w-full md:max-w-[290px] md:rounded-[32px]"
+      />
+    </div>
+  </article>
+);
+
+const MoreProjects = () => (
+  <section
+    className={`${container} grid gap-5 py-[60px] md:gap-8 md:pt-0 md:pb-24 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16`}
+  >
+    <h2 className="text-[30px] leading-[1.18] font-extrabold tracking-[-0.02em] md:text-[28px] md:leading-[1.2] md:tracking-[-0.01em]">
+      More projects
+    </h2>
+    <ul className="border-b border-line">
+      {moreProjects.map((project) => (
+        <li
+          key={project.projectID}
+          className="flex flex-col items-start border-t border-line pt-4 pb-2 md:flex-row md:items-center md:justify-between md:gap-6 md:py-5"
+        >
+          <div>
+            <h3 className="text-[18px] font-bold md:text-[19px]">
+              {project.shortName}
+            </h3>
+            <p className="text-muted">{project.shortDescription}</p>
+          </div>
+          <a
+            href={project.liveDemoURL || project.sourceCodeURL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.liveDemoURL ? 'View live site' : 'View code'}: ${project.shortName}`}
+            className={`${textLink} shrink-0 py-2.5 md:py-[8.5px]`}
+          >
+            {project.liveDemoURL ? 'View live site' : 'View code'}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [selectedProject, setSelectedProject] = useState(null);
-  const projectDialog = useRef(null);
-
-  useEffect(() => {
-    if (selectedProject) {
-      projectDialog.current?.showModal();
-    }
-  }, [selectedProject]);
-
-  const filteredProjects =
-    activeFilter === 'All'
-      ? projectsData
-      : projectsData.filter((project) => project.projectType === activeFilter);
-
   return (
-    <section
-      className="my-8 flex scroll-mt-24 flex-col items-center justify-center gap-4 px-4 sm:my-10 sm:px-8"
-      id="projects"
-    >
-      <h2 className="my-4 flex items-center gap-2 text-center text-2xl font-bold sm:gap-[0.8rem] sm:text-[1.7rem] [&>svg]:shrink-0 [&>svg]:text-[#00ff8b]">
-        Projects Completed <FaFolderOpen />
-      </h2>
-
-      <div
-        aria-label="Filter projects by type"
-        className="flex flex-wrap justify-center gap-3"
-        role="group"
-      >
-        {projectTypes.map((type) => (
-          <button
-            aria-pressed={activeFilter === type}
-            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-              activeFilter === type
-                ? 'border-[#00ff8b] bg-[#00ff8b] font-semibold text-[#0c1d32]'
-                : 'border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.05)] hover:border-[#00ff8b]'
-            }`}
-            key={type}
-            onClick={() => setActiveFilter(type)}
-            type="button"
-          >
-            {type}
-          </button>
-        ))}
-      </div>
-
-      {filteredProjects.length === 0 ? (
-        <p className="py-8 text-center text-white/75">
-          No {activeFilter} projects are featured here yet.
-        </p>
-      ) : (
-        <div className="flex w-full flex-col items-center justify-center gap-8">
-          {filteredProjects.map((project) => (
-            <article
-              className="flex w-full max-w-5xl flex-col gap-4 rounded-[5px] border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)] p-4 shadow-[3px_4px_8px_0_rgba(0,0,0,0.5),3px_6px_20px_0_rgba(0,0,0,0.19)] sm:gap-5 sm:p-6 lg:p-8"
-              key={project.projectID}
-            >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div>
-                  <span className="text-sm text-[#00ff8b]">
-                    {project.projectType}
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold">
-                    <button
-                      className="text-left hover:text-[#00ff8b] focus-visible:outline-2 focus-visible:outline-[#00ff8b]"
-                      onClick={() => setSelectedProject(project)}
-                      type="button"
-                    >
-                      {project.projectName}
-                    </button>
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <button
-                    className="rounded-[5px] border border-white/30 bg-transparent px-2.5 py-1.25 text-[0.9rem] font-medium text-[#fffbfc] transition-colors hover:border-white/60 hover:bg-white/10 active:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    onClick={() => setSelectedProject(project)}
-                    type="button"
-                  >
-                    View project details
-                  </button>
-                  {project.liveDemoURL && (
-                    <NavLink
-                      aria-label={`Live demo of ${project.projectName}`}
-                      rel="noreferrer"
-                      target="_blank"
-                      to={project.liveDemoURL}
-                    >
-                      <span className="flex items-center gap-1 rounded-[5px] border-2 border-[#00ff8b] bg-[#00ff8b] px-2.5 py-1.25 text-[0.9rem] font-semibold text-[#0c1d32] shadow-[0_0_12px_rgba(0,255,139,0.2)] transition-colors hover:border-[#52ffb2] hover:bg-[#52ffb2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ff8b]">
-                        Live Demo <IoOpenOutline />
-                      </span>
-                    </NavLink>
-                  )}
-                  {project.sourceCodeURL && (
-                    <NavLink
-                      aria-label={`Source code for ${project.projectName}`}
-                      rel="noreferrer"
-                      target="_blank"
-                      to={project.sourceCodeURL}
-                    >
-                      <span className="flex items-center gap-1 rounded-[5px] border-2 border-[#718096] bg-[#182d46] px-2.5 py-1.25 text-[0.9rem] font-medium text-[#fffbfc] transition-colors hover:border-[#00ff8b] hover:bg-[#203a57] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ff8b]">
-                        Source Code <IoLogoGithub />
-                      </span>
-                    </NavLink>
-                  )}
-                </div>
-              </div>
-
-              <button
-                aria-label={`View details for ${project.projectName}`}
-                className="w-full border-t border-[#00ff8b] pt-4 text-left focus-visible:outline-2 focus-visible:outline-[#00ff8b]"
-                onClick={() => setSelectedProject(project)}
-                type="button"
-              >
-                <span className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-                <span className="flex min-w-0 flex-col gap-4">
-                    <span>{project.projectDescription}</span>
-                    <span className="flex flex-col gap-2 text-sm">
-                      <span>
-                        <strong>Core tech: </strong>
-                        {project.techUsed.coreTech}
-                      </span>
-                      {project.techUsed.otherTech && (
-                        <span>
-                          <strong>Supporting tech: </strong>
-                          {project.techUsed.otherTech}
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                  {project.projectThumbnail && (
-                    <img
-                      alt={`${project.projectName} preview`}
-                      className="h-auto max-h-60 w-full rounded object-cover sm:max-w-88"
-                      src={project.projectThumbnail}
-                    />
-                  )}
-                </span>
-              </button>
-            </article>
-          ))}
-        </div>
-      )}
-
-      <dialog
-        aria-labelledby="project-dialog-title"
-        className="m-auto max-h-[90dvh] w-[min(92vw,48rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0c1d32] p-0 text-[#fffbfc] shadow-2xl backdrop:bg-black/70"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            projectDialog.current?.close();
-          }
-        }}
-        onClose={() => setSelectedProject(null)}
-        ref={projectDialog}
-      >
-        {selectedProject && (
-          <div className="p-4 sm:p-6 md:p-8">
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <div>
-                <span className="text-sm text-[#00ff8b]">
-                  {selectedProject.projectType}
-                </span>
-                <h3
-                  className="mt-1 text-xl font-bold sm:text-2xl"
-                  id="project-dialog-title"
-                >
-                  {selectedProject.projectName}
-                </h3>
-              </div>
-              <button
-                aria-label="Close project details"
-                className="rounded p-2 hover:bg-white/10"
-                onClick={() => projectDialog.current?.close()}
-                type="button"
-              >
-                <IoClose aria-hidden="true" size={24} />
-              </button>
-            </div>
-
-            {selectedProject.projectThumbnail && (
-              <img
-                alt={`${selectedProject.projectName} preview`}
-                className="mb-6 max-h-88 w-full rounded object-cover"
-                src={selectedProject.projectThumbnail}
-              />
-            )}
-            <div className="space-y-5">
-              <section>
-                <h4 className="mb-1 font-bold text-[#00ff8b]">Introduction</h4>
-                <p>{selectedProject.details.introduction}</p>
-              </section>
-              <section>
-                <h4 className="mb-1 font-bold text-[#00ff8b]">Challenge</h4>
-                <p>{selectedProject.details.challenge}</p>
-              </section>
-              <section>
-                <h4 className="mb-1 font-bold text-[#00ff8b]">Solution</h4>
-                <p>{selectedProject.details.solution}</p>
-              </section>
-              <section>
-                <h4 className="mb-1 font-bold text-[#00ff8b]">Highlights</h4>
-                <ul className="list-inside list-disc space-y-1">
-                  {selectedProject.details.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </section>
-              <p>
-                <strong>Technology: </strong>
-                {selectedProject.techUsed.coreTech}
-                {selectedProject.techUsed.otherTech &&
-                  `, ${selectedProject.techUsed.otherTech}`}
-              </p>
-            </div>
-            {(selectedProject.liveDemoURL || selectedProject.sourceCodeURL) && (
-              <div className="mt-6 flex flex-wrap gap-3">
-                {selectedProject.liveDemoURL && (
-                  <NavLink
-                    className="flex items-center gap-1 rounded border-2 border-[#00ff8b] bg-[#00ff8b] px-3 py-2 font-semibold text-[#0c1d32] shadow-[0_0_12px_rgba(0,255,139,0.2)] transition-colors hover:border-[#52ffb2] hover:bg-[#52ffb2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ff8b]"
-                    rel="noreferrer"
-                    target="_blank"
-                    to={selectedProject.liveDemoURL}
-                  >
-                    Live Demo <IoOpenOutline />
-                  </NavLink>
-                )}
-                {selectedProject.sourceCodeURL && (
-                  <NavLink
-                    className="flex items-center gap-1 rounded border-2 border-[#718096] bg-[#182d46] px-3 py-2 font-medium text-[#fffbfc] transition-colors hover:border-[#00ff8b] hover:bg-[#203a57] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ff8b]"
-                    rel="noreferrer"
-                    target="_blank"
-                    to={selectedProject.sourceCodeURL}
-                  >
-                    Source Code <IoLogoGithub />
-                  </NavLink>
-                )}
-              </div>
-            )}
+    <>
+      <section id="work" className="mx-auto max-w-[1208px] md:py-24">
+        <div className="flex flex-col gap-7 px-5 py-[60px] md:gap-11 md:px-6 md:py-0">
+          <h2 className={sectionHeading}>Client websites, live now</h2>
+          <div className="grid gap-7 md:grid-cols-2 md:gap-8">
+            {clientSites.map((project) => (
+              <ClientSite key={project.projectID} project={project} />
+            ))}
           </div>
-        )}
-      </dialog>
-    </section>
+        </div>
+        <FamTrack />
+      </section>
+      <MoreProjects />
+    </>
   );
 };
